@@ -1,0 +1,166 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Danfify\DocumentType;
+use Danfify\Exception\InvalidXmlException;
+use Danfify\Exception\RenderException;
+use Danfify\Exception\UnsupportedXmlException;
+use Danfify\PdfRenderer;
+use Danfify\XmlDetector;
+
+const EXIT_OK = 0;
+const EXIT_USAGE = 1;
+const EXIT_INVALID_XML = 2;
+const EXIT_UNSUPPORTED_XML = 3;
+const EXIT_RENDER_ERROR = 4;
+const EXIT_IO_ERROR = 5;
+
+function writeStderr(string $message): void
+{
+    fwrite(STDERR, $message . PHP_EOL);
+}
+
+function printUsage(): void
+{
+    $usage = <<<'TXT'
+danfify - Offline Brazilian fiscal XML (NFSe/NFe/NFCe/CTe/MDFe) to PDF converter
+
+Usage:
+  danfify convert [--type=<type>] [input.xml [output.pdf]]
+  danfify detect [input.xml]
+  danfify --help
+
+Commands:
+  convert   Convert a fiscal XML into PDF.
+            - With no file arguments (or "-"), reads XML from STDIN and writes PDF to STDOUT.
+            - With input.xml only, writes <basename>.pdf next to input.xml atomically.
+            - With input.xml and output.pdf, writes PDF to output.pdf atomically.
+  detect    Print the detected document type (danfse, danfe, danfce, dacte, damdfe).
+
+Options:
+  --type=<type>   Enforce a specific type: danfse, danfe, danfce, dacte, damdfe.
+  -h, --help      Show this help text.
+
+Examples:
+  danfify convert < nota.xml > nota.pdf
+  danfify convert nota.xml
+  danfify convert --type=danfse nota.xml danfse.pdf
+  danfify detect nota.xml
+TXT;
+    fwrite(STDOUT, $usage . PHP_EOL);
+}
+
+$args = array_slice($argv, 1);
+
+if ($args === [] || in_array('-h', $args, true) || in_array('--help', $args, true)) {
+    printUsage();
+    exit(EXIT_OK);
+}
+
+$command = array_shift($args);
+$expectedType = null;
+$positional = [];
+
+foreach ($args as $arg) {
+    if (str_starts_with($arg, '--type=')) {
+        $rawType = substr($arg, 7);
+        $expectedType = DocumentType::fromEndpoint($rawType);
+        if ($expectedType === null) {
+            writeStderr("Error: unknown --type value '{$rawType}'. Allowed: danfse, danfe, danfce, dacte, damdfe.");
+            exit(EXIT_USAGE);
+        }
+    } elseif (str_starts_with($arg, '-') && $arg !== '-') {
+        writeStderr("Error: unknown option '{$arg}'. Run 'danfify --help' for usage.");
+        exit(EXIT_USAGE);
+    } else {
+        $positional[] = $arg;
+    }
+}
+
+$readXml = static function (?string $inputPath): string {
+    if ($inputPath === null || $inputPath === '-') {
+        $content = stream_get_contents(STDIN);
+        if (!is_string($content)) {
+            writeStderr('Error: failed to read XML from STDIN.');
+            exit(EXIT_IO_ERROR);
+        }
+        return $content;
+    }
+
+    if (!is_file($inputPath) || !is_readable($inputPath)) {
+        writeStderr("Error: input file not found or not readable: {$inputPath}");
+        exit(EXIT_IO_ERROR);
+    }
+
+    $content = file_get_contents($inputPath);
+    if (!is_string($content)) {
+        writeStderr("Error: failed to read input file: {$inputPath}");
+        exit(EXIT_IO_ERROR);
+    }
+
+    return $content;
+};
+
+try {
+    if ($command === 'detect') {
+        $xml = $readXml($positional[0] ?? null);
+        $type = (new XmlDetector())->detect($xml);
+        fwrite(STDOUT, $type->value . PHP_EOL);
+        exit(EXIT_OK);
+    }
+
+    if ($command === 'convert') {
+        $inputPath = $positional[0] ?? null;
+        $outputPath = $positional[1] ?? null;
+
+        $xml = $readXml($inputPath);
+        $result = (new PdfRenderer())->render($xml, $expectedType);
+
+        if ($inputPath === null || $inputPath === '-') {
+            if ($outputPath === null || $outputPath === '-') {
+                fwrite(STDOUT, $result->pdf);
+                exit(EXIT_OK);
+            }
+        } elseif ($outputPath === null) {
+            $dir = dirname($inputPath);
+            $base = pathinfo($inputPath, PATHINFO_FILENAME);
+            $outputPath = $dir . DIRECTORY_SEPARATOR . $base . '.pdf';
+        }
+
+        if ($outputPath === '-') {
+            fwrite(STDOUT, $result->pdf);
+            exit(EXIT_OK);
+        }
+
+        $tmpPath = $outputPath . '.tmp.' . getmypid();
+        if (file_put_contents($tmpPath, $result->pdf) === false) {
+            writeStderr("Error: failed to write temporary PDF file: {$tmpPath}");
+            exit(EXIT_IO_ERROR);
+        }
+
+        if (!rename($tmpPath, $outputPath)) {
+            @unlink($tmpPath);
+            writeStderr("Error: failed to move temporary PDF to destination: {$outputPath}");
+            exit(EXIT_IO_ERROR);
+        }
+
+        writeStderr(sprintf('Generated %s -> %s (%d bytes)', $result->type->label(), $outputPath, strlen($result->pdf)));
+        exit(EXIT_OK);
+    }
+
+    writeStderr("Error: unknown command '{$command}'. Run 'danfify --help' for usage.");
+    exit(EXIT_USAGE);
+} catch (InvalidXmlException $e) {
+    writeStderr('Invalid XML: ' . $e->getMessage());
+    exit(EXIT_INVALID_XML);
+} catch (UnsupportedXmlException $e) {
+    writeStderr('Unsupported XML: ' . $e->getMessage());
+    exit(EXIT_UNSUPPORTED_XML);
+} catch (RenderException $e) {
+    writeStderr('Render error: ' . $e->getMessage());
+    exit(EXIT_RENDER_ERROR);
+}

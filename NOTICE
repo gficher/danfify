@@ -1,0 +1,9 @@
+Required Notice: Copyright 2026 Gustavo Ficher (https://github.com/gficher/danfify)
+
+This project ("danfify") is licensed under the PolyForm Noncommercial License 1.0.0.
+For commercial licensing inquiries, contact Gustavo Ficher at hello@gficher.com.
+
+Third-Party Dependencies:
+- nfephp-org/sped-da (https://github.com/nfephp-org/sped-da) — LGPL-3.0-or-later
+- nfephp-org/sped-common (https://github.com/nfephp-org/sped-common) — LGPL-3.0-or-later / GPL-3.0-or-later / MIT
+- FrankenPHP (https://frankenphp.dev) — MIT

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFSe xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.00">
+  <infNFSe Id="NFS35503082211222333000181000000000000126111234567890">
+    <xLocEmi>Sao Paulo</xLocEmi>
+    <xLocPrestacao>Sao Paulo</xLocPrestacao>
+    <nNFSe>1001</nNFSe>
+    <cLocIncid>3550308</cLocIncid>
+    <xLocIncid>Sao Paulo</xLocIncid>
+    <xTribNac>Consultoria em tecnologia da informacao</xTribNac>
+    <verAplic>SefinNacional_1.0.0</verAplic>
+    <ambGer>2</ambGer>
+    <tpEmis>1</tpEmis>
+    <procEmi>1</procEmi>
+    <cStat>100</cStat>
+    <dhProc>2026-11-15T10:30:00-03:00</dhProc>
+    <nDFSe>1001</nDFSe>
+    <emit>
+      <CNPJ>11222333000181</CNPJ>
+      <xNome>EMPRESA EXEMPLO PRESTADORA LTDA</xNome>
+      <xFant>EXEMPLO TECH</xFant>
+      <enderNac>
+        <xLgr>Av Paulista</xLgr>
+        <nro>1000</nro>
+        <xBairro>Bela Vista</xBairro>
+        <cMun>3550308</cMun>
+        <UF>SP</UF>
+        <CEP>01310100</CEP>
+      </enderNac>
+      <fone>1130001000</fone>
+      <email>contato@exemplo.test</email>
+    </emit>
+    <valores>
+      <vBC>1500.00</vBC>
+      <pAliqAplic>2.00</pAliqAplic>
+      <vISSQN>30.00</vISSQN>
+      <vLiq>1500.00</vLiq>
+    </valores>
+    <DPS versao="1.00">
+      <infDPS Id="DPS355030821122233300018100001000000000001001">
+        <tpAmb>2</tpAmb>
+        <dhEmi>2026-11-15T10:29:50-03:00</dhEmi>
+        <verAplic>AppExemplo_1.0</verAplic>
+        <serie>1</serie>
+        <nDPS>1001</nDPS>
+        <dCompet>2026-11-15</dCompet>
+        <tpEmit>1</tpEmit>
+        <cLocEmi>3550308</cLocEmi>
+        <prest>
+          <CNPJ>11222333000181</CNPJ>
+          <regTrib>
+            <opSimpNac>3</opSimpNac>
+            <regApTribSN>1</regApTribSN>
+            <regEspTrib>0</regEspTrib>
+          </regTrib>
+        </prest>
+        <toma>
+          <CNPJ>99888777000166</CNPJ>
+          <xNome>EMPRESA EXEMPLO TOMADORA SA</xNome>
+          <end>
+            <endNac>
+              <cMun>3550308</cMun>
+              <CEP>01310200</CEP>
+            </endNac>
+            <xLgr>Rua Exemplo</xLgr>
+            <nro>250</nro>
+            <xBairro>Centro</xBairro>
+          </end>
+          <email>financeiro@tomadora.test</email>
+        </toma>
+        <serv>
+          <locPrest>
+            <cLocPrestacao>3550308</cLocPrestacao>
+          </locPrest>
+          <cServ>
+            <cTribNac>010601</cTribNac>
+            <xDescServ>Servicos de consultoria e suporte tecnico mensal referente a novembro/2026.</xDescServ>
+          </cServ>
+        </serv>
+        <valores>
+          <vServPrest>
+            <vServ>1500.00</vServ>
+          </vServPrest>
+          <trib>
+            <tribMun>
+              <tribISSQN>1</tribISSQN>
+              <tpRetISSQN>1</tpRetISSQN>
+            </tribMun>
+            <totTrib>
+              <vTotTrib>
+                <vTotTribFed>0.00</vTotTribFed>
+                <vTotTribEst>0.00</vTotTribEst>
+                <vTotTribMun>30.00</vTotTribMun>
+              </vTotTrib>
+            </totTrib>
+          </trib>
+        </valores>
+      </infDPS>
+    </DPS>
+  </infNFSe>
+</NFSe>

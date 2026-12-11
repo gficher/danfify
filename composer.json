@@ -1,0 +1,52 @@
+{
+    "name": "gficher/danfify",
+    "description": "Offline Brazilian fiscal XML (NFS-e Nacional, NF-e, NFC-e, CT-e, MDF-e) to PDF converter as a single Docker HTTP service & CLI powered by FrankenPHP and nfephp-org/sped-da.",
+    "type": "project",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "homepage": "https://github.com/gficher/danfify",
+    "authors": [
+        {
+            "name": "Gustavo Ficher",
+            "email": "hello@gficher.com",
+            "homepage": "https://github.com/gficher"
+        }
+    ],
+    "support": {
+        "email": "hello@gficher.com",
+        "issues": "https://github.com/gficher/danfify/issues",
+        "source": "https://github.com/gficher/danfify"
+    },
+    "require": {
+        "php": "^8.4 || ^8.5",
+        "ext-dom": "*",
+        "ext-gd": "*",
+        "ext-libxml": "*",
+        "ext-mbstring": "*",
+        "nfephp-org/sped-da": "dev-master"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "Danfify\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Danfify\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/danfify"
+    ],
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFSE xmlns="http://www.w3.org/2000/09/xmldsig#">
+  <Numero>12345</Numero>
+  <CodigoVerificacao>ABCDEF123</CodigoVerificacao>
+</NFSE>

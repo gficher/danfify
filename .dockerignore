@@ -1,0 +1,8 @@
+.git
+.gitignore
+.phpunit.cache
+vendor
+*.pdf
+*.tmp
+README.md
+compose.yaml

@@ -21,16 +21,20 @@ Powered by [`nfephp-org/sped-da`](https://github.com/nfephp-org/sped-da).
 
 ## Quick Start
 
-### 1. Build the Image
+### 1. Pull or Build the Image
 
 ```bash
+# Pull pre-built multi-arch image from GHCR
+docker pull ghcr.io/gficher/danfify:latest
+
+# Or build locally
 docker build -t danfify .
 ```
 
 ### 2. Run as an HTTP Service
 
 ```bash
-docker run -d --name danfify -p 8080:80 danfify
+docker run -d --name danfify -p 8080:80 ghcr.io/gficher/danfify:latest
 ```
 
 Or with Docker Compose:
@@ -118,3 +122,22 @@ No local PHP installation required — run the PHPUnit suite directly via the `t
 docker build --target test -t danfify:test .
 docker run --rm danfify:test
 ```
+
+---
+
+## Author & Support
+
+Created and maintained by **Gustavo Ficher** ([@gficher](https://github.com/gficher)) — [hello@gficher.com](mailto:hello@gficher.com).
+
+Found a bug, need help, or want to request a feature? Open an issue at [github.com/gficher/danfify/issues](https://github.com/gficher/danfify/issues).
+
+## License & Credits
+
+`danfify` is licensed under the **[PolyForm Noncommercial License 1.0.0](LICENSE)** (`PolyForm-Noncommercial-1.0.0`).
+
+* **Personal & Non-Commercial Use:** Free to use, modify, and share for non-commercial purposes, provided you preserve the license and the following required notice:
+  ```text
+  Required Notice: Copyright 2026 Gustavo Ficher (https://github.com/gficher/danfify)
+  ```
+* **Commercial Use:** Commercial use requires a separate commercial license from the author. Contact **Gustavo Ficher** at [hello@gficher.com](mailto:hello@gficher.com).
+* **Third-Party Components:** PDF rendering is powered by [`nfephp-org/sped-da`](https://github.com/nfephp-org/sped-da) (licensed under **LGPL-3.0**, see [NOTICE](NOTICE)).

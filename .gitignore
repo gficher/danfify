@@ -1,0 +1,15 @@
+/vendor/
+/.phpunit.cache/
+.phpunit.result.cache
+*.pdf
+*.tmp
+*.log
+.env
+.env.*
+!.env.example
+compose.override.yaml
+docker-compose.override.yml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
