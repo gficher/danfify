@@ -24,12 +24,18 @@ Powered by [`nfephp-org/sped-da`](https://github.com/nfephp-org/sped-da).
 ### 1. Pull or Build the Image
 
 ```bash
-# Pull pre-built multi-arch image from GHCR
-docker pull ghcr.io/gficher/danfify:latest
+# Pull latest stable release from Docker Hub or GHCR
+docker pull gficher/danfify:latest
+# or: docker pull ghcr.io/gficher/danfify:latest
+
+# Or pull the bleeding-edge build from main
+docker pull gficher/danfify:edge
 
 # Or build locally
 docker build -t danfify .
 ```
+
+> **Image tags:** `:latest`, `:1`, `:1.0`, `:1.0.0` track stable `v*` releases. `:edge` tracks `main` (dev).
 
 ### 2. Run as an HTTP Service
 
